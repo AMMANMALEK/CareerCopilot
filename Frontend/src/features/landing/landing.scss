@@ -1,0 +1,327 @@
+$bg:           #0d1117;
+$bg-card:      #161b22;
+$bg-panel:     #1c2230;
+$border:       #2a3348;
+$text:         #e6edf3;
+$muted:        #7d8590;
+$accent:       #ff2d78;
+$font:         system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+.landing {
+    width: 100%;
+    min-height: 100vh;
+    background-color: $bg;
+    color: $text;
+    font-family: $font;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.accent { color: $accent; }
+
+// ── Navbar ────────────────────────────────────────────────────────────────────
+.landing-nav {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2rem;
+
+    &__brand {
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: $text;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+    }
+}
+
+.nav-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: $font;
+    border: none;
+    transition: all 0.2s;
+
+    &--ghost {
+        background: transparent;
+        color: $muted;
+        border: 1px solid $border;
+
+        &:hover { color: $text; border-color: $text; }
+    }
+
+    &--primary {
+        background-color: $accent;
+        color: #fff;
+
+        &:hover { opacity: 0.85; }
+    }
+}
+
+// ── Hero ──────────────────────────────────────────────────────────────────────
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 5rem;
+    max-width: 760px;
+    gap: 1.25rem;
+
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.9rem;
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: $accent;
+        background: rgba($accent, 0.1);
+        border: 1px solid rgba($accent, 0.25);
+        letter-spacing: 0.02em;
+    }
+
+    &__title {
+        font-size: clamp(2rem, 5vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: $text;
+    }
+
+    &__subtitle {
+        font-size: 1.05rem;
+        color: $muted;
+        line-height: 1.7;
+        max-width: 580px;
+    }
+
+    &__cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+
+    &__note {
+        font-size: 0.78rem;
+        color: $muted;
+    }
+}
+
+// ── CTA Buttons ───────────────────────────────────────────────────────────────
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.75rem;
+    border-radius: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: $font;
+    border: none;
+    transition: all 0.2s;
+
+    &--primary {
+        background: linear-gradient(135deg, $accent 0%, darken($accent, 10%) 100%);
+        color: #fff;
+
+        &:hover { opacity: 0.88; transform: translateY(-1px); }
+        &:active { transform: scale(0.98); }
+    }
+
+    &--ghost {
+        background: transparent;
+        color: $muted;
+        border: 1px solid $border;
+
+        &:hover { color: $text; border-color: $muted; }
+    }
+}
+
+// ── Section Shared ────────────────────────────────────────────────────────────
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.section-sub {
+    color: $muted;
+    text-align: center;
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
+}
+
+// ── How It Works ──────────────────────────────────────────────────────────────
+.steps-section {
+    width: 100%;
+    max-width: 1100px;
+    padding: 5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.steps {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.step-card {
+    flex: 1;
+    min-width: 220px;
+    max-width: 320px;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 1rem;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+
+    &__number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: rgba($accent, 0.2);
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+
+    &__title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: $text;
+    }
+
+    &__desc {
+        font-size: 0.875rem;
+        color: $muted;
+        line-height: 1.6;
+    }
+}
+
+// ── Features ──────────────────────────────────────────────────────────────────
+.features-section {
+    width: 100%;
+    max-width: 1100px;
+    padding: 2rem 2rem 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: 2.5rem;
+}
+
+.feature-card {
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+
+    &:hover {
+        border-color: rgba($accent, 0.4);
+        transform: translateY(-2px);
+    }
+
+    &__icon {
+        color: $accent;
+        display: flex;
+    }
+
+    &__title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: $text;
+    }
+
+    &__desc {
+        font-size: 0.85rem;
+        color: $muted;
+        line-height: 1.6;
+    }
+}
+
+// ── CTA Banner ────────────────────────────────────────────────────────────────
+.cta-banner {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 2rem 5rem;
+    background: linear-gradient(135deg, rgba($accent, 0.1) 0%, rgba($accent, 0.03) 100%);
+    border: 1px solid rgba($accent, 0.2);
+    border-radius: 1.25rem;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+
+    h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    p {
+        color: $muted;
+        font-size: 0.95rem;
+    }
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+.landing-footer {
+    width: 100%;
+    border-top: 1px solid $border;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    &__links {
+        display: flex;
+        gap: 1.5rem;
+
+        a {
+            font-size: 0.8rem;
+            color: $muted;
+            text-decoration: none;
+            transition: color 0.2s;
+
+            &:hover { color: $text; }
+        }
+    }
+}
